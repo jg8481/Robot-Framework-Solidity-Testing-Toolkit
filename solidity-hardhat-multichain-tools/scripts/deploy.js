@@ -7,8 +7,8 @@ async function main() {
   const testToken = await ethers.getContractFactory('Token');
   console.log('TestToken will now be deployed...');
   const deployToken = await testToken.deploy();
-  await deployToken.deployed();
-  console.log(`TestToken has been deployed to: ${deployToken.address}`)
+  await deployToken.waitForDeployment();
+  console.log(`TestToken has been deployed to: ${await deployToken.getAddress()}`)
 }
 
 main()

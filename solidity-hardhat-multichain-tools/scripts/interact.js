@@ -2,7 +2,7 @@ const { ethers } = require("hardhat");
 
 async function main() {
     console.log('Getting list of accounts available on Hardhat Localhost...');
-    const accounts = await ethers.provider.listAccounts();
+    const accounts = (await ethers.getSigners()).map((signer) => signer.address);
     console.log(accounts);
     console.log('Getting the target contract...');
     const contractAddress = '0x5fbdb2315678afecb367f032d93f642f64180aa3';

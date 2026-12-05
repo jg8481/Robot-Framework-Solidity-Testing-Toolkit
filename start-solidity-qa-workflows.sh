@@ -176,9 +176,9 @@ if [ "$1" == "Install-Tools-On-MacOS-Or-Linux" ]; then
   npm install -g solhint
   npm install -g solgraph
   npm install -g surya
-  npm install --save-dev hardhat@^2.22.17
-  npm install --save-dev @nomicfoundation/hardhat-toolbox@2
-  npm install ethers@5.7.2
+  npm install --save-dev hardhat@^2.30.0
+  npm install --save-dev @nomicfoundation/hardhat-toolbox@hh2
+  npm install ethers@6.17.0
   #npm install --save-dev @nomicfoundation/hardhat-toolbox
   npm install -g truffle
   npm install @truffle/contract

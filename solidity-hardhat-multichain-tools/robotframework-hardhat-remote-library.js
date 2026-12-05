@@ -47,7 +47,7 @@ lib.getSymbol = async function(str) {
 lib.getDefaultDecimals = async function(str) {
     const deployedContract = await ethers.getContractFactory('Token');
     const testToken = await deployedContract.attach(str);
-    const decimals = await testToken.decimals();
+    const decimals = Number(await testToken.decimals());
     var timeStamp = new Date();
     console.log(`getDefaultDecimals keyword ran on ${timeStamp}`);
     return { decimals };
@@ -58,8 +58,7 @@ lib.getTotalSupply = async function(str) {
     const testToken = await deployedContract.attach(str);
     const decimals = await testToken.decimals();
     const totalSupply = await testToken.totalSupply();
-    const totalSupplyCommify = await ethers.utils.commify(totalSupply)
-    const totalSupplyFormatUnits = await ethers.utils.formatUnits(totalSupply, decimals);
+    const totalSupplyFormatUnits = await ethers.formatUnits(totalSupply, decimals);
     var timeStamp = new Date();
     console.log(`getTotalSupply keyword ran on ${timeStamp}`);
     return { totalSupplyFormatUnits };
@@ -83,7 +82,7 @@ lib.getBalanceOfAddress = async function(str) {
     const testTokenSigners = await ethers.getSigners();
     const testTokenAddress = testTokenSigners[0].address;
     const testTokenBalance = await testToken.balanceOf(testTokenAddress);
-    const addressBalance = ethers.utils.formatUnits(testTokenBalance, decimals);
+    const addressBalance = ethers.formatUnits(testTokenBalance, decimals);
     var timeStamp = new Date();
     console.log(`getBalanceOfAddress keyword ran on ${timeStamp}`);
     return { addressBalance };
@@ -107,11 +106,11 @@ lib.transferToTargetAddress = async function(str) {
     const decimals = await testToken.decimals();
     const testTokenSigners = await ethers.getSigners();
     const receivingAddress = testTokenSigners[1].address;
-    const receipt = await (await testToken.transfer(receivingAddress, ethers.utils.parseUnits(amountForTransfer.toString(), decimals))).wait();
-    const gasUsed = receipt.gasUsed.toNumber();
+    const receipt = await (await testToken.transfer(receivingAddress, ethers.parseUnits(amountForTransfer.toString(), decimals))).wait();
+    const gasUsed = Number(receipt.gasUsed);
     const gasReport = `Gas used for transferToTargetAddress: ${gasUsed}`;
     const receiverBalance = await testToken.balanceOf(receivingAddress);
-    const receiverBalanceFormatUnits = await ethers.utils.formatUnits(receiverBalance, decimals);
+    const receiverBalanceFormatUnits = await ethers.formatUnits(receiverBalance, decimals);
     var timeStamp = new Date();
     console.log(`transferToTargetAddress keyword ran on ${timeStamp}`);
     return { receiverBalanceFormatUnits, gasReport };
@@ -125,8 +124,8 @@ lib.approveSpenderAmount = async function(str) {
     const testTokenSigners = await ethers.getSigners();
     const testTokenAddress = testTokenSigners[0].address;
     const signerTestToken = testToken.connect(testTokenSigners[1]);   
-    const receipt = await (await signerTestToken.approve(testTokenAddress, ethers.utils.parseUnits(amountApproved.toString(), decimals))).wait();
-    const gasUsed = receipt.gasUsed.toNumber();
+    const receipt = await (await signerTestToken.approve(testTokenAddress, ethers.parseUnits(amountApproved.toString(), decimals))).wait();
+    const gasUsed = Number(receipt.gasUsed);
     const gasReport = `Gas used for approveSpenderAmount: ${gasUsed}`;
     var timeStamp = new Date();
     console.log(`approveSpenderAmount keyword ran on ${timeStamp}`);
@@ -142,7 +141,7 @@ lib.showSpenderAllowance = async function(str) {
     const testTokenAddress = testTokenSigners[0].address;
     const receivingAddress = testTokenSigners[1].address;
     const spenderAllowance = await testToken.allowance(receivingAddress, testTokenAddress);
-    const showAllowance = await ethers.utils.formatUnits(spenderAllowance, decimals)
+    const showAllowance = await ethers.formatUnits(spenderAllowance, decimals)
     var timeStamp = new Date();
     console.log(`showSpenderAllowance keyword ran on ${timeStamp}`);
     return { showAllowance };
@@ -156,14 +155,14 @@ lib.transferFromTargetAddress = async function(str) {
     const testTokenSigners = await ethers.getSigners();
     const testTokenAddress = testTokenSigners[0].address;
     const senderAddress = testTokenSigners[1].address;
-    const receipt = await (await testToken.transferFrom(senderAddress, testTokenAddress, ethers.utils.parseUnits(amountForTransfer.toString(), decimals))).wait();
-    const gasUsed = receipt.gasUsed.toNumber();
+    const receipt = await (await testToken.transferFrom(senderAddress, testTokenAddress, ethers.parseUnits(amountForTransfer.toString(), decimals))).wait();
+    const gasUsed = Number(receipt.gasUsed);
     const gasReport = `Gas used for transferFromTargetAddres: ${gasUsed}`;
     const testTokenBalance = await testToken.balanceOf(testTokenAddress);
     const senderBalance = await testToken.balanceOf(senderAddress);
-    const senderBalanceFormatUnits = await ethers.utils.formatUnits(senderBalance, decimals);
+    const senderBalanceFormatUnits = await ethers.formatUnits(senderBalance, decimals);
     const transferAllowance = await testToken.allowance(senderAddress, testTokenAddress);
-    console.log(`Sender's available allowance: ${ethers.utils.formatUnits(transferAllowance, decimals)}`);
+    console.log(`Sender's available allowance: ${ethers.formatUnits(transferAllowance, decimals)}`);
     var timeStamp = new Date();
     console.log(`transferFromTargetAddress keyword ran on ${timeStamp}`);
     return { senderBalanceFormatUnits, gasReport };
@@ -178,11 +177,13 @@ lib.increaseSpenderAllowance = async function(str) {
     const testTokenAddress = testTokenSigners[0].address;
     const receivingAddress = testTokenSigners[1].address;
     const signerTestToken = testToken.connect(testTokenSigners[1]);   
-    const receipt = await (await signerTestToken.increaseAllowance(testTokenAddress, ethers.utils.parseUnits(increaseSpenderAmount.toString(), decimals))).wait();
-    const gasUsed = receipt.gasUsed.toNumber();
+    // OpenZeppelin Contracts v5 removed increaseAllowance() from ERC20, so the new allowance is set with approve().
+    const currentAllowance = await testToken.allowance(receivingAddress, testTokenAddress);
+    const receipt = await (await signerTestToken.approve(testTokenAddress, currentAllowance + ethers.parseUnits(increaseSpenderAmount.toString(), decimals))).wait();
+    const gasUsed = Number(receipt.gasUsed);
     const gasReport = `Gas used for increaseSpenderAllowance: ${gasUsed}`;
     const spenderAllowance = await testToken.allowance(receivingAddress, testTokenAddress);
-    const showIncreasedAllowance = await ethers.utils.formatUnits(spenderAllowance, decimals)
+    const showIncreasedAllowance = await ethers.formatUnits(spenderAllowance, decimals)
     console.log(`Allowance will be increased by this amount: ${increaseSpenderAmount}`)
     var timeStamp = new Date();
     console.log(`increaseSpenderAllowance keyword ran on ${timeStamp}`);
@@ -198,11 +199,13 @@ lib.decreaseSpenderAllowance = async function(str) {
     const testTokenAddress = testTokenSigners[0].address;
     const receivingAddress = testTokenSigners[1].address;
     const signerTestToken = testToken.connect(testTokenSigners[1]);   
-    const receipt = await (await signerTestToken.decreaseAllowance(testTokenAddress, ethers.utils.parseUnits(decreaseSpenderAmount.toString(), decimals))).wait();
-    const gasUsed = receipt.gasUsed.toNumber();
+    // OpenZeppelin Contracts v5 removed decreaseAllowance() from ERC20, so the new allowance is set with approve().
+    const currentAllowance = await testToken.allowance(receivingAddress, testTokenAddress);
+    const receipt = await (await signerTestToken.approve(testTokenAddress, currentAllowance - ethers.parseUnits(decreaseSpenderAmount.toString(), decimals))).wait();
+    const gasUsed = Number(receipt.gasUsed);
     const gasReport = `Gas used for decreaseSpenderAllowance: ${gasUsed}`;
     const spenderAllowance = await testToken.allowance(receivingAddress, testTokenAddress);
-    const showDecreasedAllowance = await ethers.utils.formatUnits(spenderAllowance, decimals)
+    const showDecreasedAllowance = await ethers.formatUnits(spenderAllowance, decimals)
     console.log(`Allowance will be decreased by this amount: ${decreaseSpenderAmount}`)
     var timeStamp = new Date();
     console.log(`decreaseSpenderAllowance keyword ran on ${timeStamp}`);
@@ -213,9 +216,10 @@ if (!module.parent) {
     (async () => {
         const testToken = await ethers.getContractFactory('Token');
         const deployToken = await testToken.deploy();
-        await deployToken.deployed();
-        console.log(`TestToken has been deployed to: ${deployToken.address}`);
-        process.env.CONTRACT_ADDRESS = deployToken.address;
+        await deployToken.waitForDeployment();
+        const deployedAddress = await deployToken.getAddress();
+        console.log(`TestToken has been deployed to: ${deployedAddress}`);
+        process.env.CONTRACT_ADDRESS = deployedAddress;
         new robot.Server([lib], { host: 'localhost', port: 8270 });
     })().catch((error) => {
         console.error(error);

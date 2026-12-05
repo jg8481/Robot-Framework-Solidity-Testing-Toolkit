@@ -16,6 +16,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # 7.0.0 is a deprecated stub that exits with an error on both Hardhat 2 and Hardhat 3.
+      # This Hardhat 2 toolkit stays on the hardhat-toolbox "hh2" release line (6.x).
+      - dependency-name: "@nomicfoundation/hardhat-toolbox"
+        versions: [">= 7.0.0"]
 
   # Maintain dependencies for Composer
   - package-ecosystem: "pip"

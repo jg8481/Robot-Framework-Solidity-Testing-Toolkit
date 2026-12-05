@@ -68,7 +68,10 @@ module.exports = {
   // Configure your compilers
   compilers: {
     solc: {
-      version: "0.8.14",      // Fetch exact version from solc-bin
+      version: "0.8.28",      // Fetch exact version from solc-bin. OpenZeppelin Contracts v5 requires 0.8.20 or newer.
+      settings: {
+        evmVersion: "paris"   // Ganache v7 (truffle develop) cannot run the Cancun opcodes that 0.8.25+ emits by default.
+      }
     }
   }
 };
