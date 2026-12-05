@@ -14,6 +14,9 @@
     "web3": "^4.16.0"
   },
   "overrides": {
+    "@nomicfoundation/ignition-core": {
+      "lodash": "^4.18.1"
+    },
     "ethers": {
       "ws": "^8.23.1"
     },
