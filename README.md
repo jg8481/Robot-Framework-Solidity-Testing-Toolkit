@@ -145,10 +145,10 @@ bash ./start-solidity-qa-workflows.sh Run-Smart-Contract-Tests-Default-Truffle-D
 bash ./start-solidity-qa-workflows.sh Run-Parallel-Smart-Contract-Foundry-And-Playwright-Browser-Tests
 
 ---->>>> Local Codename Goose AI Agent + Ollama Running Hosted Alchemy MCP Server Prompts Powered by Robot Framework DataDriver RPA (Goose And Ollama Run Locally, No Docker) <<<<----
-bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server
+bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server
 bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks <ROBOT_FRAMEWORK_TAGS>
 
-NOTE: Despite its name, Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server only installs Goose, Ollama, and the qwen2.5:14b model, because Alchemy hosts the MCP Server and there is nothing to build.
+NOTE: Despite its name, Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server only installs Goose, Ollama, and the qwen2.5:14b model, because Alchemy hosts the MCP Server and there is nothing to build.
 The first Run-Datadriven-Alchemy-MCP-Local-AI-Tasks run opens your browser once so you can sign in to your Alchemy account. Goose remembers the sign-in for later runs.
 
 Here are Robot Framework Tag examples that run specific Alchemy MCP AI agent prompts

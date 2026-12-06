@@ -32,7 +32,7 @@ also works on Linux.
 - **Codename Goose** (AI agent CLI) -> https://goose-docs.ai/docs/getting-started/installation
 - **An Alchemy account** (free) with at least one app -> https://www.alchemy.com/
 
-> The `Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server` command below will install the Ollama app,
+> The `Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server` command below will install the Ollama app,
 > the Goose CLI, and pull the default `qwen2.5:14b` model for you.
 > You still need Homebrew and Python 3 in place first.
 
@@ -49,7 +49,7 @@ cd /path/to/Robot-Framework-Solidity-Testing-Toolkit
 Install Goose + Ollama and pull the default model:
 
 ```bash
-bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server
+bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server
 ```
 
 This command:

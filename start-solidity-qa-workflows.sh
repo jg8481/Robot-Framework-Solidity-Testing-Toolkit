@@ -27,7 +27,7 @@ start_local_ollama_server() {
   OLLAMA_CLI="$(ollama_bin)"
   if [ -z "$OLLAMA_CLI" ]; then
     echo
-    echo "[WARNING] Could not locate an Ollama executable. Install it first ---> bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server"
+    echo "[WARNING] Could not locate an Ollama executable. Install it first ---> bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server"
     echo
     return 1
   fi
@@ -895,9 +895,9 @@ if [ "$1" == "Run-Infura-Websocket-Bot-RPA-Tasks" ]; then
   echo "This test run ended on $TIMESTAMP2."
 fi
 
-if [ "$1" == "Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server" ]; then
+if [ "$1" == "Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server" ]; then
   echo
-  echo "------------------------------------[[[[ Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server ]]]]------------------------------------"
+  echo "------------------------------------[[[[ Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server ]]]]------------------------------------"
   echo
   echo "This command installs the local Codename Goose AI Agent and Ollama, then pulls the default qwen2.5:14b model. Goose and Ollama run locally and Docker is never used. The Alchemy MCP Server is hosted by Alchemy, so there is nothing to build. This run started on $TIMESTAMP."
   echo
@@ -1013,10 +1013,10 @@ usage_explanation() {
   echo "bash ./start-solidity-qa-workflows.sh Run-Parallel-Smart-Contract-Foundry-And-Playwright-Browser-Tests"
   echo
   echo "---->>>> Local Codename Goose AI Agent + Ollama Running Hosted Alchemy MCP Server Prompts Powered by Robot Framework DataDriver RPA (Goose And Ollama Run Locally, No Docker) <<<<----"
-  echo "bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server"
+  echo "bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server"
   echo "bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks <ROBOT_FRAMEWORK_TAGS>"
   echo
-  echo "NOTE: Despite its name, Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server only installs Goose, Ollama, and the qwen2.5:14b model, because Alchemy hosts the MCP Server and there is nothing to build."
+  echo "NOTE: Despite its name, Get-Codename-Goose-AI-Agent-And-Setup-Alchemy-MCP-Server only installs Goose, Ollama, and the qwen2.5:14b model, because Alchemy hosts the MCP Server and there is nothing to build."
   echo "The first Run-Datadriven-Alchemy-MCP-Local-AI-Tasks run opens your browser once so you can sign in to your Alchemy account. Goose remembers the sign-in for later runs."
   echo
   echo "Here are Robot Framework Tag examples that run specific Alchemy MCP AI agent prompts"
