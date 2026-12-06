@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.12.12 on darwin)" generated="2026-12-06T04:48:36.306251" rpa="true" schemaversion="5">
+<suite id="s1" name="Robotframework-Alchemy-Mcp-Local-Ai-Agent" source="/Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/robotframework-alchemy-mcp-local-ai-agent.robot">
+<test id="s1-t1" name="SEQUENTIAL ALCHEMY-MCP AI-AGENT TASKS : Run datadriven Alchemy MCP AI-Agent tasks with this data -&gt; prompt_message = 'What is the current price of Bitcoin and Ethereum?', local_agent_report_number = 1" line="18">
+<kw name="Run Alchemy MCP Tasks From Local Goose AI Agent">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-12-06T04:48:36.339410" level="INFO">${TIMESTAMP} = 2026_12_06_04-48-36-339372</msg>
+<var>${TIMESTAMP}</var>
+<arg>result_format=%Y_%m_%d_%H-%M-%S-%f</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-12-06T04:48:36.339314" elapsed="0.000112"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-06T04:48:36.339590" level="INFO">${TIMESTAMP} = 2026_12_06_04-48-36-339372</msg>
+<arg>${TIMESTAMP}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-06T04:48:36.339479" elapsed="0.000127"/>
+</kw>
+<kw name="Run Goose AI Based On Instruction Type" owner="generic-resources">
+<if>
+<branch type="IF" condition="&quot;${INSTRUCTION_TYPE}&quot; == &quot;User_Prompt&quot;">
+<kw name="Wait Until Local Goose Prompt Succeeds" owner="generic-resources">
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Run Local Goose Prompt And Check Output" owner="generic-resources">
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-12-06T04:48:38.341007" level="INFO">Slept 2 seconds.</msg>
+<arg>${DELAY} seconds</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-12-06T04:48:36.340201" elapsed="2.001212"/>
+</kw>
+<kw name="Send Local Ai Agent Prompt Message" owner="AIAgentLibrary">
+<msg time="2026-12-06T04:49:30.219147" level="INFO">${OUTPUT} = 
+    __( O)&gt;  ● new session · ollama qwen2.5:14b
+   \____)    20261206_2 · /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit
+     L L     goose is ready
+
+  ────────────────────...</msg>
+<var>${OUTPUT}</var>
+<arg>${GOOSE_AI_PROMPT}</arg>
+<arg>${LLM_TIME_CONSTRAINT}</arg>
+<doc>Use the 'goose run' command to send a prompt message to a local Goose AI Agent
+running on a local machine that is also running Ollama. The configured hosted
+Alchemy MCP Server extension gives Goose access to live blockchain data.</doc>
+<status status="PASS" start="2026-12-06T04:48:38.341877" elapsed="51.877467"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>Failed to start extension 'alchemy'</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.220222" elapsed="0.001184"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>crates/goose/src/agents/truncate.rs</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.221462" elapsed="0.000956"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>goose::agents::truncate:</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.222465" elapsed="0.000114"/>
+</kw>
+<kw name="Should Not Contain" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>Please retry if you think this is a transient or recoverable error.</arg>
+<doc>Fails if ``container`` contains ``item`` one or more times.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.222617" elapsed="0.000105"/>
+</kw>
+<kw name="Should Not Contain Any" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>UNAVAILABLE</arg>
+<arg>ERROR</arg>
+<arg>Request failed</arg>
+<arg>400 Bad Request</arg>
+<arg>Server error</arg>
+<arg>Ran into this error</arg>
+<doc>Fails if ``container`` contains one or more of the ``*items``.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.222769" elapsed="0.000121"/>
+</kw>
+<kw name="Should Not Contain Any" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>extension_name:</arg>
+<arg>uri:</arg>
+<arg>Tool not found</arg>
+<doc>Fails if ``container`` contains one or more of the ``*items``.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.222931" elapsed="0.000113"/>
+</kw>
+<kw name="Should Not Contain Any" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>platform</arg>
+<arg>search_available_extensions</arg>
+<arg>remember_memory</arg>
+<doc>Fails if ``container`` contains one or more of the ``*items``.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.223083" elapsed="0.000102"/>
+</kw>
+<kw name="Should Not Contain Any" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<arg>。</arg>
+<arg>、</arg>
+<arg>大</arg>
+<arg>澳</arg>
+<arg>中</arg>
+<arg>一</arg>
+<arg>文</arg>
+<doc>Fails if ``container`` contains one or more of the ``*items``.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.223221" elapsed="0.000114"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-06T04:49:30.223525" level="INFO">${OUTPUT} = 
+    __( O)&gt;  ● new session · ollama qwen2.5:14b
+   \____)    20261206_2 · /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit
+     L L     goose is ready
+
+  ────────────────────...</msg>
+<arg>${OUTPUT}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.223383" elapsed="0.000160"/>
+</kw>
+<arg>${GOOSE_AI_PROMPT}</arg>
+<status status="PASS" start="2026-12-06T04:48:36.340120" elapsed="53.883465"/>
+</kw>
+<arg>${RETRY} times</arg>
+<arg>0.25 seconds</arg>
+<arg>Run Local Goose Prompt And Check Output</arg>
+<arg>${GOOSE_AI_PROMPT}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2026-12-06T04:48:36.339956" elapsed="53.883661"/>
+</kw>
+<arg>${GOOSE_AI_PROMPT}</arg>
+<timeout value="30 minutes"/>
+<status status="PASS" start="2026-12-06T04:48:36.339845" elapsed="53.883795"/>
+</kw>
+<status status="PASS" start="2026-12-06T04:48:36.339777" elapsed="53.883880"/>
+</branch>
+<branch type="ELSE IF" condition="&quot;${INSTRUCTION_TYPE}&quot; == &quot;Markdown_File&quot;">
+<kw name="Wait Until Local Goose Instruction File Succeeds" owner="generic-resources">
+<arg>${EXECDIR}/alchemy-mcp-ai-agent-tools/agent-instructions/detailed-instructions/${GOOSE_AI_PROMPT}</arg>
+<status status="NOT RUN" start="2026-12-06T04:49:30.223784" elapsed="0.000011"/>
+</kw>
+<status status="NOT RUN" start="2026-12-06T04:49:30.223675" elapsed="0.000130"/>
+</branch>
+<status status="PASS" start="2026-12-06T04:48:36.339766" elapsed="53.884049"/>
+</if>
+<arg>${GOOSE_AI_PROMPT}</arg>
+<arg>${INSTRUCTION_TYPE}</arg>
+<status status="PASS" start="2026-12-06T04:48:36.339676" elapsed="53.884156"/>
+</kw>
+<kw name="Create Local Agent Report" owner="generic-resources">
+<kw name="Create File" owner="OperatingSystem">
+<msg time="2026-12-06T04:49:30.224393" level="INFO" html="true">Created file '&lt;a href="file:///Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/automation-resources/ai-agent-output-collector/ai-agent-output/alchemy-mcp-agent-report1-2026_12_06_04-48-36-339372.md"&gt;/Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/automation-resources/ai-agent-output-collector/ai-agent-output/alchemy-mcp-agent-report1-2026_12_06_04-48-36-339372.md&lt;/a&gt;'.</msg>
+<arg>${EXECDIR}/alchemy-mcp-ai-agent-tools/${AI_AGENT_OUTPUT_FOLDER}/alchemy-mcp-agent-report${REPORT_NUMBER}-${TIMESTAMP}.md</arg>
+<arg>${OUTPUT}</arg>
+<doc>Creates a file with the given content and encoding.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.223997" elapsed="0.000420"/>
+</kw>
+<kw name="Run" owner="OperatingSystem">
+<msg time="2026-12-06T04:49:30.226607" level="INFO">Running command 'cat /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/automation-resources/ai-agent-output-collector/ai-agent-output/alchemy-mcp-agent-report1-2026_12_06_04-48-36-339372.md | sed -E 's/[[0-9;]*[mK]//g' &gt; /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/automation-resources/ai-agent-output-collector/ai-agent-output/filtered-report1-2026_12_06_04-48-36-339372.md'.</msg>
+<arg>cat ${EXECDIR}/alchemy-mcp-ai-agent-tools/${AI_AGENT_OUTPUT_FOLDER}/alchemy-mcp-agent-report${REPORT_NUMBER}-${TIMESTAMP}.md | sed -E 's/\x1B\[[0-9;]*[mK]//g' &gt; ${EXECDIR}/alchemy-mcp-ai-agent-tools/${AI_AGENT_OUTPUT_FOLDER}/filtered-report${REPORT_NUMBER}-${TIMESTAMP}.md</arg>
+<doc>_This keyword is considered deprecated. Use the
+[http://robotframework.org/robotframework/latest/libraries/Process.html|
+Process] library instead._</doc>
+<status status="PASS" start="2026-12-06T04:49:30.224454" elapsed="0.010400"/>
+</kw>
+<kw name="Run" owner="OperatingSystem">
+<msg time="2026-12-06T04:49:30.236377" level="INFO">Running command 'mv /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/automation-resources/ai-agent-output-collector/ai-agent-output/filtered-report1-2026_12_06_04-48-36-339372.md /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit/alchemy-mcp-ai-agent-tools/automation-resources/ai-agent-output-collector/ai-agent-output/alchemy-mcp-agent-report1-2026_12_06_04-48-36-339372.md 2&gt;&amp;1'.</msg>
+<arg>mv ${EXECDIR}/alchemy-mcp-ai-agent-tools/${AI_AGENT_OUTPUT_FOLDER}/filtered-report${REPORT_NUMBER}-${TIMESTAMP}.md ${EXECDIR}/alchemy-mcp-ai-agent-tools/${AI_AGENT_OUTPUT_FOLDER}/alchemy-mcp-agent-report${REPORT_NUMBER}-${TIMESTAMP}.md</arg>
+<doc>_This keyword is considered deprecated. Use the
+[http://robotframework.org/robotframework/latest/libraries/Process.html|
+Process] library instead._</doc>
+<status status="PASS" start="2026-12-06T04:49:30.235026" elapsed="0.006611"/>
+</kw>
+<arg>${REPORT_NUMBER}</arg>
+<status status="PASS" start="2026-12-06T04:49:30.223876" elapsed="0.017851"/>
+</kw>
+<kw name="Display Goose AI Logs" owner="generic-resources">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242085" elapsed="0.000238"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242365" elapsed="0.000081"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242483" elapsed="0.000072"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${OUTPUT}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242590" elapsed="0.000099"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242724" elapsed="0.000072"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242829" elapsed="0.000073"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.242935" elapsed="0.000068"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-06T04:49:30.243122" level="INFO">
+    __( O)&gt;  ● new session · ollama qwen2.5:14b
+   \____)    20261206_2 · /Users/jgorospe/Documents/GitHub/Robot-Framework-Solidity-Testing-Toolkit
+     L L     goose is ready
+
+  ────────────────────────────────────────
+  ▸ getTokenPricesBySymbol alchemy
+    symbols: BTC, ETH
+
+The current price of Bitcoin (BTC) is $44,322.11 USD, and the current price of Ethereum (ETH) is $1,398.80 USD as of the last update at 2026-12-06T09:49:25.020Z.
+</msg>
+<arg>${OUTPUT}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-06T04:49:30.243043" elapsed="0.000100"/>
+</kw>
+<status status="PASS" start="2026-12-06T04:49:30.241915" elapsed="0.001246"/>
+</kw>
+<arg>GOOSE_AI_PROMPT='What is the current price of Bitcoin and Ethereum?'</arg>
+<arg>INSTRUCTION_TYPE=User_Prompt</arg>
+<arg>REPORT_NUMBER=1</arg>
+<status status="PASS" start="2026-12-06T04:48:36.339059" elapsed="53.904122"/>
+</kw>
+<tag>Prices</tag>
+<status status="PASS" start="2026-12-06T04:48:36.338442" elapsed="53.904852"/>
+</test>
+<status status="PASS" start="2026-12-06T04:48:36.306805" elapsed="53.936718"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tasks</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Prices</stat>
+</tag>
+<suite>
+<stat name="Robotframework-Alchemy-Mcp-Local-Ai-Agent" id="s1" pass="1" fail="0" skip="0">Robotframework-Alchemy-Mcp-Local-Ai-Agent</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

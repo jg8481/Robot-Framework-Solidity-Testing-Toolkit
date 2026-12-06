@@ -28,11 +28,20 @@ extensions:
   alchemy:
     name: alchemy
     display_name: Alchemy MCP Server
-    cmd: node
-    args:
-      - __ALCHEMY_MCP_INDEX__
+    uri: https://mcp.alchemy.com/mcp
     enabled: true
-    envs:
-      ALCHEMY_API_KEY: __ALCHEMY_API_KEY__
-    type: stdio
+    type: streamable_http
     timeout: 300
+    available_tools:
+      - list_apps
+      - select_app
+      - list_chains
+      - getTokenPricesBySymbol
+      - getTokenPricesByAddress
+      - getHistoricalTokenPrices
+      - getTokensByAddress
+      - getNFTsForOwner
+      - getNFTsByAddress
+      - getNFTContractsByAddress
+      - getAssetTransfers
+      - ethBlockNumber

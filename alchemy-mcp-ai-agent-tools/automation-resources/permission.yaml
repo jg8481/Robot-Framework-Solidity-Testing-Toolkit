@@ -14,20 +14,33 @@ user:
   - computercontroller__automation_script
   - memory__remove_memory_category
   - memory__remove_specific_memory
-  - alchemy__fetchTokenPriceBySymbol
-  - alchemy__fetchTokenPriceByAddress
-  - alchemy__fetchTokenPriceHistoryBySymbol
-  - alchemy__fetchTokenPriceHistoryByTimeFrame
-  - alchemy__fetchTokensOwnedByMultichainAddresses
-  - alchemy__fetchAddressTransactionHistory
-  - alchemy__fetchTransfers
-  - alchemy__fetchNftsOwnedByMultichainAddresses
-  - alchemy__fetchNftContractDataByMultichainAddress
-  - alchemy__listSupportedNetworks
+  - alchemy__list_apps
+  - alchemy__select_app
+  - alchemy__list_chains
+  - alchemy__getTokenPricesBySymbol
+  - alchemy__getTokenPricesByAddress
+  - alchemy__getHistoricalTokenPrices
+  - alchemy__getTokensByAddress
+  - alchemy__getNFTsForOwner
+  - alchemy__getNFTsByAddress
+  - alchemy__getNFTContractsByAddress
+  - alchemy__getAssetTransfers
+  - alchemy__ethBlockNumber
   ask_before: []
   never_allow:
   - developer__screen_capture
   - developer__image_processor
   - developer__list_windows
-  - alchemy__sendTransaction
-  - alchemy__swap
+  - alchemy__create_app
+  - alchemy__update_app
+  - alchemy__update_allowlist
+  - alchemy__create_webhook
+  - alchemy__update_webhook
+  - alchemy__delete_webhook
+  - alchemy__create_gas_policy
+  - alchemy__set_gas_policy_status
+  - alchemy__faucet_drip
+  - alchemy__solana_requestAirdrop
+  - alchemy__requestGasAndPaymasterAndData
+  - alchemy__requestPaymasterAndData
+  - alchemy__submit_feedback

@@ -7,10 +7,11 @@ class AIAgentLibrary:
     """Robot Framework library that drives a local Codename Goose AI Agent.
 
     Goose runs locally against an Ollama model and reaches Alchemy's blockchain
-    APIs through the Alchemy MCP Server, which is registered as a Goose stdio
-    extension in automation-resources/config.yaml. This library intentionally
-    contains no Docker execution paths; every prompt is handled by the local
-    Goose CLI on this machine.
+    APIs through Alchemy's hosted MCP Server (https://mcp.alchemy.com/mcp), which
+    is registered as a Goose streamable_http extension in
+    automation-resources/config.yaml. This library intentionally contains no
+    Docker execution paths; every prompt is handled by the local Goose CLI on
+    this machine.
 
     Every Goose invocation is bounded by a hard timeout and a maximum number of
     agent turns so a stalled local model (a known challenge with open models and
@@ -51,8 +52,8 @@ class AIAgentLibrary:
     def send_local_ai_agent_prompt_message(self, goose_ai_prompt, llm_time_constraint=240, max_turns=DEFAULT_MAX_TURNS):
         """
         Use the 'goose run' command to send a prompt message to a local Goose AI Agent
-        running on a local machine that is also running Ollama. The configured Alchemy
-        MCP Server stdio extension gives Goose access to live blockchain data.
+        running on a local machine that is also running Ollama. The configured hosted
+        Alchemy MCP Server extension gives Goose access to live blockchain data.
 
         The call is bounded by ``llm_time_constraint`` (seconds) and ``max_turns`` so a
         stalled model cannot hang the run.

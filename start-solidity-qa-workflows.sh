@@ -41,9 +41,9 @@ start_local_ollama_server() {
   done
 }
 
-## This local-only helper prepares the Codename Goose AI Agent + Ollama runtime and wires in
-## the locally built Alchemy MCP Server as a Goose stdio extension. Docker is intentionally
-## never used by this workflow. The Goose AI Agent runs locally from Ollama on this machine.
+## This helper prepares the local Codename Goose AI Agent + Ollama runtime and wires in Alchemy's
+## hosted MCP Server (https://mcp.alchemy.com/mcp) as a Goose streamable_http extension. Docker is
+## intentionally never used by this workflow. The Goose AI Agent runs locally from Ollama on this machine.
 alchemy_mcp_local_agent_setup() {
   pkill goose > /dev/null 2>&1
   sleep 2s
@@ -56,23 +56,7 @@ alchemy_mcp_local_agent_setup() {
   toolkit_root=$(pwd)
   cd "$toolkit_root"
   mkdir -p "$HOME/.config/goose"
-  ALCHEMY_MCP_INDEX="$toolkit_root/$ALCHEMY_MCP_TOOLS_DIR/alchemy-mcp-server/dist/index.js"
-  if [ ! -f "$ALCHEMY_MCP_INDEX" ]; then
-    echo
-    echo "[WARNING] The local Alchemy MCP Server build was not found at $ALCHEMY_MCP_INDEX"
-    echo "Run this first ---> bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server"
-    echo
-  fi
-  if [ -z "${ALCHEMY_API_KEY:-}" ]; then
-    echo
-    echo "[WARNING] The ALCHEMY_API_KEY environment variable is not set. The Alchemy MCP Server needs it for live blockchain data."
-    echo "Get a key at https://www.alchemy.com/ then run ---> export ALCHEMY_API_KEY=your_key_here"
-    echo
-  fi
-  ## Generate the active Goose config from the template, injecting the local MCP server path and API key.
-  sed -e "s|__ALCHEMY_MCP_INDEX__|${ALCHEMY_MCP_INDEX}|g" \
-      -e "s|__ALCHEMY_API_KEY__|${ALCHEMY_API_KEY:-}|g" \
-      "./$ALCHEMY_MCP_TOOLS_DIR/automation-resources/config.yaml" > "$HOME/.config/goose/config.yaml"
+  cp "./$ALCHEMY_MCP_TOOLS_DIR/automation-resources/config.yaml" "$HOME/.config/goose/config.yaml"
   cp "./$ALCHEMY_MCP_TOOLS_DIR/automation-resources/permission.yaml" "$HOME/.config/goose/permission.yaml"
   goose update > /dev/null 2>&1
   brew update > /dev/null 2>&1
@@ -88,7 +72,7 @@ alchemy_mcp_local_agent_setup() {
   else
     echo
     echo "[WARNING] Ollama has not been installed properly, or you are not connected to the Internet. If this was an intentional offline run, this will continue."
-    echo "Please read this documentation to fix Codename Goose and Ollama issues ---> https://block.github.io/goose/docs/getting-started/providers#local-llms-ollama"
+    echo "Please read this documentation to fix Codename Goose and Ollama issues ---> https://goose-docs.ai/docs/getting-started/providers#local-llms"
     echo "The suggested model for this toolkit is qwen2.5:14b because it handles MCP tool calling well. Update the GOOSE_MODEL value in config.yaml to match the model you pulled."
     echo
   fi
@@ -915,7 +899,7 @@ if [ "$1" == "Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server" ]; then
   echo
   echo "------------------------------------[[[[ Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server ]]]]------------------------------------"
   echo
-  echo "This command installs the local Codename Goose AI Agent and Ollama, then builds the local Alchemy MCP Server. This is a LOCAL Ollama setup and Docker is never used. This run started on $TIMESTAMP."
+  echo "This command installs the local Codename Goose AI Agent and Ollama, then pulls the default qwen2.5:14b model. Goose and Ollama run locally and Docker is never used. The Alchemy MCP Server is hosted by Alchemy, so there is nothing to build. This run started on $TIMESTAMP."
   echo
   toolkit_root=$(pwd)
   cd "$toolkit_root"
@@ -934,34 +918,8 @@ if [ "$1" == "Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server" ]; then
   echo "This model handles MCP tool calling far better than smaller open models."
   "$(ollama_bin)" pull qwen2.5:14b
   echo
-  ## Build the local Alchemy MCP Server that ships in the alchemy-mcp-server-main folder.
-  ALCHEMY_MCP_SOURCE=""
-  if [ -d "$toolkit_root/../alchemy-mcp-server-main" ]; then
-    ALCHEMY_MCP_SOURCE="$toolkit_root/../alchemy-mcp-server-main"
-  elif [ -d "$toolkit_root/alchemy-mcp-server-main" ]; then
-    ALCHEMY_MCP_SOURCE="$toolkit_root/alchemy-mcp-server-main"
-  fi
-  if [ -z "$ALCHEMY_MCP_SOURCE" ]; then
-    echo
-    echo "[ERROR] Could not find the alchemy-mcp-server-main folder. Place it next to this toolkit folder (or inside it) and run this command again."
-    echo
-    exit 1
-  fi
-  rm -rf "$toolkit_root/$ALCHEMY_MCP_TOOLS_DIR/alchemy-mcp-server"
-  cp -R "$ALCHEMY_MCP_SOURCE" "$toolkit_root/$ALCHEMY_MCP_TOOLS_DIR/alchemy-mcp-server"
-  cd "$toolkit_root/$ALCHEMY_MCP_TOOLS_DIR/alchemy-mcp-server"
-  ## The upstream alchemy-mcp-server-main is a third-party project and is left untouched.
-  ## Newer @modelcontextprotocol/sdk releases reject the 'instructions' field inside the first
-  ## McpServer() argument (it now belongs in the second ServerOptions argument). Apply that small
-  ## compatibility fix to THIS local copy only so the TypeScript build succeeds. If the upstream
-  ## already uses the two-argument form, this substitution simply does nothing.
-  perl -0777 -i -pe 's/(version: pkg\.version,)\s*\n\s*(instructions:)/$1\n  }, {\n    $2/' index.ts || true
-  npm install
-  npm run build
-  cd "$toolkit_root"
-  echo
-  echo "Done. Before running tasks, export your Alchemy API key ---> export ALCHEMY_API_KEY=your_key_here"
-  echo "Then run ---> bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks Prices"
+  echo "Done. Now run ---> bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks Prices"
+  echo "The first run opens your browser once so you can sign in to your Alchemy account for the hosted Alchemy MCP Server."
   echo
   TIMESTAMP2=$(date)
   echo "This run ended on $TIMESTAMP2."
@@ -1054,9 +1012,12 @@ usage_explanation() {
   echo "---->>>> Interactive Tests For Deployed Smart Contracts Using Foundry <<<<----"
   echo "bash ./start-solidity-qa-workflows.sh Run-Parallel-Smart-Contract-Foundry-And-Playwright-Browser-Tests"
   echo
-  echo "---->>>> Local Codename Goose AI Agent + Ollama Running Alchemy MCP Server Prompts Powered by Robot Framework DataDriver RPA (Local Only, No Docker) <<<<----"
+  echo "---->>>> Local Codename Goose AI Agent + Ollama Running Hosted Alchemy MCP Server Prompts Powered by Robot Framework DataDriver RPA (Goose And Ollama Run Locally, No Docker) <<<<----"
   echo "bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server"
   echo "bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks <ROBOT_FRAMEWORK_TAGS>"
+  echo
+  echo "NOTE: Despite its name, Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server only installs Goose, Ollama, and the qwen2.5:14b model, because Alchemy hosts the MCP Server and there is nothing to build."
+  echo "The first Run-Datadriven-Alchemy-MCP-Local-AI-Tasks run opens your browser once so you can sign in to your Alchemy account. Goose remembers the sign-in for later runs."
   echo
   echo "Here are Robot Framework Tag examples that run specific Alchemy MCP AI agent prompts"
   echo "bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks Prices"

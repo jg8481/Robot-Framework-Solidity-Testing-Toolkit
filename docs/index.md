@@ -75,6 +75,10 @@ In the future I plan to expand this toolkit into the following areas.
 - Create an Alchemy powered bot utilizing [their SDK](https://www.alchemy.com/sdk).
   - Progress:
     - (September 2, 2024 - **Ready To Use**) Created an Alchemy SDK Bot that runs within a Docker Container.
+- Create a local AI agent assistant utilizing [Codename Goose](https://goose-docs.ai/), [Ollama](https://ollama.com/), and secure [MCP Servers](https://www.pulsemcp.com/servers) all controlled with Robot Framework DataDriver RPA.
+  - Progress:
+    - (June 2, 2026 - **Ready To Use**) Created a local Codename Goose AI Agent + Ollama workflow that runs the [Alchemy MCP Server](https://github.com/alchemyplatform/alchemy-mcp-server) "Example Prompts" from a [robotframework-datadriver](https://github.com/Snooz82/robotframework-datadriver) CSV file. This runs locally on your own hardware and does not use Docker. More information can be found in the `alchemy-mcp-ai-agent-tools` folder.
+    - (December 5, 2026 - **Ready To Use**) Alchemy retired its local MCP Server, so I moved this workflow to [Alchemy's hosted MCP Server](https://www.alchemy.com/docs/alchemy-mcp-server). Goose connects to it as a remote (Streamable HTTP) extension, and you sign in once with your Alchemy account instead of using an API key. The Codename Goose AI Agent and Ollama still run locally on your own hardware and Docker is not used. The wallet example prompts now query a real public wallet (vitalik.eth), so they return live on-chain data. More information can be found in the `alchemy-mcp-ai-agent-tools` folder.
 - Attempt to create Robot Framework automation utilizing the [Foundry toolkit](https://github.com/foundry-rs/foundry).
   - Progress:
     - (March 4, 2024 - **Ready To Use**) Created working parallel running Foundry and Playwright tests that runs checks on a mock wallet dApp connected to a local Anvil node. 
@@ -141,6 +145,18 @@ bash ./start-solidity-qa-workflows.sh Run-Smart-Contract-Tests-Default-Truffle-D
 
 ---->>>> Interactive Tests For Deployed Smart Contracts Using Foundry <<<<----
 bash ./start-solidity-qa-workflows.sh Run-Parallel-Smart-Contract-Foundry-And-Playwright-Browser-Tests
+
+---->>>> Local Codename Goose AI Agent + Ollama Running Hosted Alchemy MCP Server Prompts Powered by Robot Framework DataDriver RPA (Goose And Ollama Run Locally, No Docker) <<<<----
+bash ./start-solidity-qa-workflows.sh Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server
+bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks <ROBOT_FRAMEWORK_TAGS>
+
+NOTE: Despite its name, Get-Codename-Goose-AI-Agent-And-Build-Alchemy-MCP-Server only installs Goose, Ollama, and the qwen2.5:14b model, because Alchemy hosts the MCP Server and there is nothing to build.
+The first Run-Datadriven-Alchemy-MCP-Local-AI-Tasks run opens your browser once so you can sign in to your Alchemy account. Goose remembers the sign-in for later runs.
+
+Here are Robot Framework Tag examples that run specific Alchemy MCP AI agent prompts
+bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks Prices
+bash ./start-solidity-qa-workflows.sh Run-Datadriven-Alchemy-MCP-Local-AI-Tasks PriceHistoryORTokens
+The available tags are... Prices, NFTs, Tokens, Transactions, PriceHistory, Transfers
 ```
 
 [Click here to see examples of how this automation toolkit works.](https://github.com/jg8481/Robot-Framework-Solidity-Testing-Toolkit#example-workflow-1---deploy-then-test-a-smart-contract-using-the-built-in-hardhat-network-ethereum-node-and-node-robotremoteserver-on-macos-or-linux)

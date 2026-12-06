@@ -11,6 +11,7 @@ Test Template    Run Alchemy MCP Tasks From Local Goose AI Agent
 
 ${LLM_TIME_CONSTRAINT}    240    ## This is in seconds
 ${AI_AGENT_OUTPUT_FOLDER}    automation-resources/ai-agent-output-collector/ai-agent-output
+${CURRENT_YEAR}    ${{datetime.date.today().year}}    ## Used in prompts because the local model assumes an older year for dates like "January 1st"
 
 *** Tasks ***
 

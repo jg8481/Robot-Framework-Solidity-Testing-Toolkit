@@ -23,10 +23,14 @@ Run Local Goose Prompt And Check Output
     [Arguments]    ${GOOSE_AI_PROMPT}
     Sleep    ${DELAY} seconds
     ${OUTPUT}=    Send Local AI Agent Prompt Message    ${GOOSE_AI_PROMPT}    ${LLM_TIME_CONSTRAINT}
-    ## This local-only design uses the Alchemy MCP Server as a Goose stdio extension running through Ollama.
+    ## This design uses Alchemy's hosted MCP Server as a Goose streamable_http extension, while the
+    ## Goose AI Agent and its model run locally through Ollama.
     ## The Docker and cloud-provider examples are intentionally not used here.
     ## https://block.github.io/goose/blog/2025/03/31/goose-benchmark/#technical-challenges-with-open-models
     ## https://block.github.io/goose/blog/2025/04/11/finetuning-toolshim/#some-examples-of-model-specific-quirks-wrt-tool-calling
+    ## Goose keeps going without an extension it cannot start (for example before the one-time Alchemy
+    ## sign-in), so fail here instead of accepting an answer that never used the Alchemy tools.
+    Should Not Contain    ${OUTPUT}    Failed to start extension 'alchemy'
     Should Not Contain    ${OUTPUT}    crates/goose/src/agents/truncate.rs
     Should Not Contain    ${OUTPUT}    goose::agents::truncate:
     Should Not Contain    ${OUTPUT}    Please retry if you think this is a transient or recoverable error.
@@ -47,6 +51,7 @@ Run Local Goose Instruction File Succeeds
     [Arguments]    ${GOOSE_AI_PROMPT}
     Sleep    ${DELAY} seconds
     ${OUTPUT}=    Send Local AI Agent Instruction File    ${GOOSE_AI_PROMPT}    ${LLM_TIME_CONSTRAINT}
+    Should Not Contain    ${OUTPUT}    Failed to start extension 'alchemy'
     Should Not Contain    ${OUTPUT}    crates/goose/src/agents/truncate.rs
     Should Not Contain    ${OUTPUT}    goose::agents::truncate:
     Should Not Contain    ${OUTPUT}    Please retry if you think this is a transient or recoverable error.
